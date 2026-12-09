@@ -8,9 +8,13 @@ public class PlatformClientImpl
 {
     public static void sendSpawnDataRequestOnLoad(int entityId)
     {
-        if (Minecraft.getInstance().getConnection() != null)
+        var connection = Minecraft.getInstance().getConnection();
+
+        if (connection == null)
         {
-            Minecraft.getInstance().player.connection.send(new ServerboundCustomPayloadPacket(new RequestSpawnDataPacket(entityId)));
+            return;
         }
+
+        connection.send(new ServerboundCustomPayloadPacket(new RequestSpawnDataPacket(entityId)));
     }
 }

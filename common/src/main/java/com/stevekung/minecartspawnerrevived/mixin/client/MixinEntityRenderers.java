@@ -19,7 +19,7 @@ import net.minecraft.world.entity.vehicle.minecart.MinecartSpawner;
  * <p>Re-added mob renderer for the Spawner Minecart. Mojang removing this for some reason idk.</p>
  */
 @Mixin(EntityRenderers.class)
-public class MixinEntityRenderers
+class MixinEntityRenderers
 {
     @ModifyArg(
             method = "bootstrap",

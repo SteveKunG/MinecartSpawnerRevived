@@ -16,7 +16,7 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.gameevent.GameEvent;
 
 @Mixin(MinecartSpawner.class)
-public abstract class MixinMinecartSpawner extends AbstractMinecart
+abstract class MixinMinecartSpawner extends AbstractMinecart
 {
     MixinMinecartSpawner()
     {

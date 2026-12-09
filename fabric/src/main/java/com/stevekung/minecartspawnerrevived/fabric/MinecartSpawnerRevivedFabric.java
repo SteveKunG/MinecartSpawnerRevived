@@ -31,13 +31,13 @@ public class MinecartSpawnerRevivedFabric
         // Make sure to run on the server thread because we use level.getRandom() to get SpawnData from the server side. This will prevent "Accessing LegacyRandomSource from multiple threads" error.
         context.server().execute(() ->
         {
-            var spawner = (MinecartSpawner) player.level().getEntity(entityId);
-
-            if (spawner != null)
+            if (!(player.level().getEntity(entityId) instanceof MinecartSpawner spawner))
             {
-                var level = spawner.level();
-                sendSpawnDataPacket(player, entityId, spawner.getSpawner().getOrCreateNextSpawnData(level, level.getRandom(), spawner.blockPosition()));
+                return;
             }
+
+            var level = spawner.level();
+            sendSpawnDataPacket(player, entityId, spawner.getSpawner().getOrCreateNextSpawnData(level, level.getRandom(), spawner.blockPosition()));
         });
     }
 
@@ -49,11 +49,10 @@ public class MinecartSpawnerRevivedFabric
             return;
         }
 
-        var compound = new CompoundTag();
-        compound.put(BaseSpawner.SPAWN_DATA_TAG, SpawnData.CODEC.encodeStart(NbtOps.INSTANCE, spawnData).result().orElseThrow(() -> new IllegalStateException("Invalid SpawnData")));
-
         if (ServerPlayNetworking.canSend(player, MinecartSpawnerRevived.SEND_SPAWNDATA))
         {
+            var compound = new CompoundTag();
+            compound.put(BaseSpawner.SPAWN_DATA_TAG, SpawnData.CODEC.encodeStart(NbtOps.INSTANCE, spawnData).result().orElseThrow(() -> new IllegalStateException("Invalid SpawnData")));
             ServerPlayNetworking.send(player, new SendSpawnDataPacket(entityId, compound));
         }
     }
