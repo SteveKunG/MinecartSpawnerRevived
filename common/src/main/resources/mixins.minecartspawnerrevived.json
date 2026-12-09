@@ -1,17 +1,17 @@
 {
-    "required": true,
-    "minVersion": "0.8.7",
-    "package": "com.stevekung.minecartspawnerrevived.mixin",
-    "compatibilityLevel": "JAVA_25",
-    "mixins": [
-        "MixinMinecartSpawner"
-    ],
-    "client": [
-        "client.MixinBaseSpawner",
-        "client.MixinEntityRenderers",
-        "client.MixinMinecartSpawner"
-    ],
-    "injectors": {
-        "defaultRequire": 1
-    }
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "com.stevekung.minecartspawnerrevived.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "MixinMinecartSpawner"
+  ],
+  "client": [
+    "client.MixinBaseSpawner",
+    "client.MixinEntityRenderers",
+    "client.MixinMinecartSpawner"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

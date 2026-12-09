@@ -8,11 +8,11 @@ public class PlatformImpl
 {
     public static void sendPacketOnInteract(MinecartSpawner entity)
     {
-        if (entity.level() instanceof ServerLevel)
+        if (entity.level() instanceof ServerLevel serverLevel)
         {
             for (var serverPlayer : PlayerLookup.tracking(entity))
             {
-                MinecartSpawnerRevivedFabric.sendSpawnDataPacket(serverPlayer, entity.getId(), entity.getSpawner().getOrCreateNextSpawnData(entity.level(), entity.level().getRandom(), entity.blockPosition()));
+                MinecartSpawnerRevivedFabric.sendSpawnDataPacket(serverPlayer, entity.getId(), entity.getSpawner().getOrCreateNextSpawnData(serverLevel, serverLevel.getRandom(), entity.blockPosition()));
             }
         }
     }

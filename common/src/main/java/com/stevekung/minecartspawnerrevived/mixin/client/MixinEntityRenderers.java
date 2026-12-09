@@ -19,7 +19,7 @@ import net.minecraft.world.entity.vehicle.minecart.MinecartSpawner;
  * <p>Re-added mob renderer for the Spawner Minecart. Mojang removing this for some reason idk.</p>
  */
 @Mixin(EntityRenderers.class)
-public class MixinEntityRenderers
+class MixinEntityRenderers
 {
     @ModifyArg(method = "<clinit>", at = @At(value = "INVOKE", target = "net/minecraft/client/renderer/entity/EntityRenderers.register(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/client/renderer/entity/EntityRendererProvider;)V"), index = 1, slice = @Slice(from = @At(value = "FIELD", target = "net/minecraft/world/entity/EntityTypes.SPAWNER_MINECART:Lnet/minecraft/world/entity/EntityType;"), to = @At(value = "FIELD", target = "net/minecraft/world/entity/EntityTypes.SPECTRAL_ARROW:Lnet/minecraft/world/entity/EntityType;")))
     private static <T extends Entity> EntityRendererProvider<MinecartSpawner> msr$fixSpawnerMinecartRenderer(EntityRendererProvider<T> original)

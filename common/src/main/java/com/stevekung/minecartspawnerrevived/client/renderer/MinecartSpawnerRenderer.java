@@ -64,11 +64,11 @@ public class MinecartSpawnerRenderer extends AbstractMinecartRenderer<MinecartSp
             renderState.displayEntity.lightCoords = renderState.lightCoords;
             renderState.spin = (float) Mth.lerp(partialTicks, baseSpawner.getOSpin(), baseSpawner.getSpin()) * 10.0F;
             renderState.scale = 0.53125F;
-            var g = Math.max(entity.getBbWidth(), entity.getBbHeight());
+            var maxLength = Math.max(entity.getBbWidth(), entity.getBbHeight());
 
-            if (g > 1.0)
+            if (maxLength > 1.0)
             {
-                renderState.scale /= g;
+                renderState.scale /= maxLength;
             }
         }
     }

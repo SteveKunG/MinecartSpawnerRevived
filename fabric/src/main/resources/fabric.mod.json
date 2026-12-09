@@ -1,35 +1,35 @@
 {
-    "schemaVersion": 1,
-    "id": "${mod_id}",
-    "version": "${version}",
-    "name": "${display_name}",
-    "description": "${mod_description}",
-    "authors": [
-        "SteveKunG"
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${display_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "SteveKunG"
+  ],
+  "icon": "logo.png",
+  "contact": {
+    "homepage": "https://modrinth.com/mod/minecart-spawner-revived",
+    "sources": "https://github.com/SteveKunG/MinecartSpawnerRevived",
+    "issues": "https://github.com/SteveKunG/MinecartSpawnerRevived/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.stevekung.minecartspawnerrevived.fabric.MinecartSpawnerRevivedFabric::init"
     ],
-    "icon": "logo.png",
-    "contact": {
-        "homepage": "https://modrinth.com/mod/minecart-spawner-revived",
-        "sources": "https://github.com/SteveKunG/MinecartSpawnerRevived",
-        "issues": "https://github.com/SteveKunG/MinecartSpawnerRevived/issues"
-    },
-    "license": "MIT",
-    "environment": "*",
-    "entrypoints": {
-        "main": [
-            "com.stevekung.minecartspawnerrevived.fabric.MinecartSpawnerRevivedFabric::init"
-        ],
-        "client": [
-            "com.stevekung.minecartspawnerrevived.fabric.MinecartSpawnerRevivedClientFabric::init"
-        ]
-    },
-    "depends": {
-        "fabric-api": "*",
-        "fabricloader": ">=0.19",
-        "minecraft": ">=26.3"
-    },
-    "mixins": [
-        "mixins.minecartspawnerrevived.json"
-    ],
-    "accessWidener": "minecartspawnerrevived.accesswidener"
+    "client": [
+      "com.stevekung.minecartspawnerrevived.fabric.MinecartSpawnerRevivedClientFabric::init"
+    ]
+  },
+  "depends": {
+    "fabric-api": "*",
+    "fabricloader": ">=0.19",
+    "minecraft": ">=26.3"
+  },
+  "mixins": [
+    "mixins.minecartspawnerrevived.json"
+  ],
+  "accessWidener": "minecartspawnerrevived.accesswidener"
 }

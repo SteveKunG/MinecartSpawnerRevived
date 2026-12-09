@@ -11,7 +11,7 @@ import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.Level;
 
 @Mixin(BaseSpawner.class)
-public abstract class MixinBaseSpawner implements SpawnerClientTicker
+abstract class MixinBaseSpawner implements SpawnerClientTicker
 {
     @Shadow
     Entity displayEntity;

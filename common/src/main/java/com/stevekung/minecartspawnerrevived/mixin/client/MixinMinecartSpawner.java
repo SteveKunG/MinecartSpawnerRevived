@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 
 @Mixin(MinecartSpawner.class)
-public abstract class MixinMinecartSpawner extends AbstractMinecart
+abstract class MixinMinecartSpawner extends AbstractMinecart
 {
     MixinMinecartSpawner()
     {
