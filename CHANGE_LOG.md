@@ -1,1 +1,1 @@
-* Stability fixes and improvements
+* Initial update to 26.4
