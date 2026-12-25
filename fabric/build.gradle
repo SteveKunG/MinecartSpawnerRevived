@@ -16,6 +16,16 @@ loom {
     }
 }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "minecartspawnerrevived-gametest"
+        enableGameTests = false
+        // Dedicated server tests only run if you already accepted the Minecraft EULA in fabric/run/eula.txt
+        eula = file("run/eula.txt").exists() && file("run/eula.txt").readLines().contains("eula=true")
+    }
+}
+
 String fileName = "${archives_base_name}-mc${minecraft_version}"
 
 shadowJar {

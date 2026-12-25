@@ -8,6 +8,6 @@ public class SendSpawnDataPacketNeoForge
 {
     public static void handle(SendSpawnDataPacket packet, IPayloadContext context)
     {
-        context.enqueueWork(() -> ClientPacket.setSpawnerDisplay(packet.entityId(), packet.spawnDataTag()));
+        context.enqueueWork(() -> ClientPacket.setSpawnerDisplay(packet));
     }
 }

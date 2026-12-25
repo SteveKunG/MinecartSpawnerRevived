@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "minecartspawnerrevived-gametest",
+  "version": "1.0.0",
+  "name": "Minecart Spawner Revived Game Test",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "com.stevekung.minecartspawnerrevived.gametest.SpawnerMinecartGameTest"
+    ]
+  },
+  "depends": {
+    "minecartspawnerrevived": "*"
+  }
+}

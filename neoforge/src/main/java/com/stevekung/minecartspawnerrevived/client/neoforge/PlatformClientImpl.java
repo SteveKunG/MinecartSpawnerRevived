@@ -2,19 +2,17 @@ package com.stevekung.minecartspawnerrevived.client.neoforge;
 
 import com.stevekung.minecartspawnerrevived.RequestSpawnDataPacket;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 
 public class PlatformClientImpl
 {
-    public static void sendSpawnDataRequestOnLoad(int entityId)
+    public static void sendSpawnDataRequest(int entityId)
     {
         var connection = Minecraft.getInstance().getConnection();
 
-        if (connection == null)
+        // NeoForge throws an exception when sending a payload to the server that doesn't know about it.
+        if (connection != null && connection.hasChannel(RequestSpawnDataPacket.TYPE))
         {
-            return;
+            connection.send(new RequestSpawnDataPacket(entityId));
         }
-
-        connection.send(new ServerboundCustomPayloadPacket(new RequestSpawnDataPacket(entityId)));
     }
 }

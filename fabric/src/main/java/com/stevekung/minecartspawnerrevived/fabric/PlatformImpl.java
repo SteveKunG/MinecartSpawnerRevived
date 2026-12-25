@@ -1,19 +1,13 @@
 package com.stevekung.minecartspawnerrevived.fabric;
 
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.vehicle.minecart.MinecartSpawner;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
 
 public class PlatformImpl
 {
-    public static void sendPacketOnInteract(MinecartSpawner entity)
+    public static boolean canSendToPlayer(ServerPlayer player, CustomPacketPayload.Type<?> type)
     {
-        if (entity.level() instanceof ServerLevel serverLevel)
-        {
-            for (var serverPlayer : PlayerLookup.tracking(entity))
-            {
-                MinecartSpawnerRevivedFabric.sendSpawnDataPacket(serverPlayer, entity.getId(), entity.getSpawner().getOrCreateNextSpawnData(serverLevel, serverLevel.getRandom(), entity.blockPosition()));
-            }
-        }
+        return ServerPlayNetworking.canSend(player, type);
     }
 }

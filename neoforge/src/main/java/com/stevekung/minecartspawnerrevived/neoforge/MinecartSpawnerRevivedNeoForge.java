@@ -4,7 +4,6 @@ import com.stevekung.minecartspawnerrevived.MinecartSpawnerRevived;
 import com.stevekung.minecartspawnerrevived.RequestSpawnDataPacket;
 import com.stevekung.minecartspawnerrevived.SendSpawnDataPacket;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
@@ -19,8 +18,7 @@ public class MinecartSpawnerRevivedNeoForge
         modEventBus.addListener(this::register);
     }
 
-    @SubscribeEvent
-    public void register(RegisterPayloadHandlersEvent event)
+    private void register(RegisterPayloadHandlersEvent event)
     {
         var registrar = event.registrar(MinecartSpawnerRevived.MOD_ID).versioned(PROTOCOL_VERSION).optional();
         registrar.playToServer(RequestSpawnDataPacket.TYPE, RequestSpawnDataPacket.CODEC, RequestSpawnDataPacketNeoForge::handle);
