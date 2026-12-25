@@ -1,8 +1,8 @@
 package com.stevekung.minecartspawnerrevived.client;
 
 import com.stevekung.minecartspawnerrevived.MinecartSpawnerRevived;
+import com.stevekung.minecartspawnerrevived.SendSpawnDataPacket;
 import net.minecraft.client.Minecraft;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntitySpawnRequest;
@@ -13,20 +13,22 @@ import net.minecraft.world.level.SpawnData;
 
 public class ClientPacket
 {
-    public static void setSpawnerDisplay(int entityId, CompoundTag compoundTag)
+    public static void setSpawnerDisplay(SendSpawnDataPacket packet)
     {
-        var minecraft = Minecraft.getInstance();
-        var level = minecraft.level;
+        var level = Minecraft.getInstance().level;
 
-        minecraft.execute(() ->
+        if (level == null || packet.spawnDataTag() == null || !(level.getEntity(packet.entityId()) instanceof MinecartSpawner spawner))
         {
-            if (level == null || !(level.getEntity(entityId) instanceof MinecartSpawner spawner))
-            {
-                return;
-            }
+            return;
+        }
 
-            var spawnData = SpawnData.CODEC.parse(NbtOps.INSTANCE, compoundTag.getCompound(BaseSpawner.SPAWN_DATA_TAG).orElseThrow()).resultOrPartial(string -> MinecartSpawnerRevived.LOGGER.warn("Invalid SpawnData: {}", string)).orElseGet(SpawnData::new);
-            spawner.getSpawner().displayEntity = EntityType.loadEntityRecursive(spawnData.entityToSpawn(), level, new EntitySpawnRequest(EntitySpawnReason.SPAWNER, true), BaseSpawner.SET_DISPLAY_ENTITY_ID);
-        });
+        var entityToSpawn = packet.spawnDataTag().read(BaseSpawner.SPAWN_DATA_TAG, SpawnData.CODEC, NbtOps.INSTANCE).orElseGet(() ->
+        {
+            MinecartSpawnerRevived.LOGGER.warn("Received invalid SpawnData for entity {}", packet.entityId());
+            return new SpawnData();
+        }).entityToSpawn();
+
+        // The spawner can be empty, in this case remove the previous display entity.
+        spawner.getSpawner().displayEntity = entityToSpawn.getString("id").isEmpty() ? null : EntityType.loadEntityRecursive(entityToSpawn, level, new EntitySpawnRequest(EntitySpawnReason.SPAWNER, true), BaseSpawner.SET_DISPLAY_ENTITY_ID);
     }
 }

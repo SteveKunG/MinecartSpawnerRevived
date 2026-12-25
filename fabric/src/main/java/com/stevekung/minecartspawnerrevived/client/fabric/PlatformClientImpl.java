@@ -1,16 +1,15 @@
 package com.stevekung.minecartspawnerrevived.client.fabric;
 
-import com.stevekung.minecartspawnerrevived.MinecartSpawnerRevived;
-import com.stevekung.minecartspawnerrevived.fabric.MinecartSpawnerRevivedClientFabric;
+import com.stevekung.minecartspawnerrevived.RequestSpawnDataPacket;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 public class PlatformClientImpl
 {
-    public static void sendSpawnDataRequestOnLoad(int entityId)
+    public static void sendSpawnDataRequest(int entityId)
     {
-        if (ClientPlayNetworking.canSend(MinecartSpawnerRevived.REQUEST_SPAWNDATA))
+        if (ClientPlayNetworking.canSend(RequestSpawnDataPacket.TYPE))
         {
-            MinecartSpawnerRevivedClientFabric.sendSpawnDataRequest(entityId);
+            ClientPlayNetworking.send(new RequestSpawnDataPacket(entityId));
         }
     }
 }

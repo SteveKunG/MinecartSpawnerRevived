@@ -1,18 +1,12 @@
 package com.stevekung.minecartspawnerrevived.neoforge;
 
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.vehicle.minecart.MinecartSpawner;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
 
 public class PlatformImpl
 {
-    public static void sendPacketOnInteract(MinecartSpawner entity)
+    public static boolean canSendToPlayer(ServerPlayer player, CustomPacketPayload.Type<?> type)
     {
-        if (entity.level() instanceof ServerLevel serverLevel)
-        {
-            for (var serverPlayer : serverLevel.getPlayers(serverPlayer -> serverPlayer.isAlive() && serverPlayer.distanceTo(entity) < 256.0F))
-            {
-                RequestSpawnDataPacketNeoForge.sendSpawnDataPacket(serverPlayer, entity.getId(), entity.getSpawner().getOrCreateNextSpawnData(serverLevel, serverLevel.getRandom(), entity.blockPosition()));
-            }
-        }
+        return player.connection.hasChannel(type);
     }
 }

@@ -1,13 +1,13 @@
 package com.stevekung.minecartspawnerrevived;
 
-import net.minecraft.world.entity.vehicle.minecart.MinecartSpawner;
-
 import dev.architectury.injectables.annotations.ExpectPlatform;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
 
 public class Platform
 {
     @ExpectPlatform
-    public static void sendPacketOnInteract(MinecartSpawner entity)
+    public static boolean canSendToPlayer(ServerPlayer player, CustomPacketPayload.Type<?> type)
     {
         throw new AssertionError();
     }
