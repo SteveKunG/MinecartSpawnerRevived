@@ -2,7 +2,6 @@ package com.stevekung.minecartspawnerrevived.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.stevekung.minecartspawnerrevived.client.SpawnerMinecartRenderState;
-
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.SpawnerRenderer;

@@ -1,7 +1,5 @@
 package com.stevekung.minecartspawnerrevived;
 
-import java.util.Optional;
-
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
@@ -10,6 +8,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.vehicle.minecart.MinecartSpawner;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.SpawnData;
+
+import java.util.Optional;
 
 /**
  * <p>Sends SpawnData of the Spawner Minecart from the server to the clients. Must be called from the server thread.</p>

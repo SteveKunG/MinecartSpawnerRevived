@@ -1,8 +1,5 @@
 package com.stevekung.minecartspawnerrevived.mixin;
 
-import net.minecraft.world.item.component.TypedEntityData;
-import net.minecraft.world.phys.Vec3;
-import org.spongepowered.asm.mixin.Mixin;
 import com.stevekung.minecartspawnerrevived.SpawnDataSync;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -16,8 +13,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.minecart.MinecartSpawner;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.phys.Vec3;
+import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(MinecartSpawner.class)
 abstract class MixinMinecartSpawner extends AbstractMinecart

@@ -1,8 +1,8 @@
 package com.stevekung.minecartspawnerrevived;
 
-import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.Identifier;
+import org.slf4j.Logger;
 
 public class MinecartSpawnerRevived
 {
