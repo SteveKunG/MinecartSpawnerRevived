@@ -1,8 +1,5 @@
 package com.stevekung.minecartspawnerrevived.mixin.client;
 
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import com.stevekung.minecartspawnerrevived.client.PlatformClient;
 import com.stevekung.minecartspawnerrevived.client.renderer.SpawnerClientTicker;
 import net.minecraft.core.BlockPos;
@@ -11,6 +8,9 @@ import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.minecart.MinecartSpawner;
 import net.minecraft.world.level.BaseSpawner;
 import net.minecraft.world.level.Level;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(MinecartSpawner.class)
 abstract class MixinMinecartSpawner extends AbstractMinecart

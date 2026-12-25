@@ -1,15 +1,15 @@
 package com.stevekung.minecartspawnerrevived.mixin;
 
+import com.stevekung.minecartspawnerrevived.SpawnDataSync;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.vehicle.minecart.MinecartSpawner;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import com.stevekung.minecartspawnerrevived.SpawnDataSync;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.vehicle.minecart.MinecartSpawner;
-import net.minecraft.world.level.Level;
 
 /**
  * Target the anonymous BaseSpawner inside the Spawner Minecart.
